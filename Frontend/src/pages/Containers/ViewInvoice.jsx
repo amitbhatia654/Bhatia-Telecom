@@ -15,7 +15,7 @@ export default function ViewInvoice() {
   const location = useLocation();
   const invoice = location.state.invoice;
 
-  console.log(invoice, "==");
+  // console.log(invoice, "==");
 
   const whatsapp = () => {
     const itemsText = invoice?.items
