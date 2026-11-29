@@ -15,6 +15,57 @@ export default function ViewInvoice() {
   const location = useLocation();
   const invoice = location.state.invoice;
 
+  // console.log(invoice, "==");
+
+  const whatsapp = () => {
+    const itemsText = invoice?.items
+      ?.map(
+        (item, index) =>
+          `${index + 1}. ${item.pd_name} (${item.pd_code}) - ₹${item.price} ${
+            item?.warranty && item.warranty !== "NA"
+              ? `${item.warranty} Warranty`
+              : ""
+          }`,
+      )
+      .join("\n");
+
+    const whatsappMessage = `
+      🧾 *Bhatia Telecom Smartzone*
+
+      Hello *${invoice?.cr_name} Ji* 👋
+
+      ✅ Your Invoice Generated Successfully
+
+      📄 Invoice No: ${invoice?.invoiceNumber}
+
+      📅 Date: ${new Date(invoice?.bill_date).toLocaleDateString("en-IN")}
+
+      📱 Products:
+      ${itemsText}
+
+      // 💰 Total Amount: ₹${invoice?.totalAmount}
+
+      💳 Payment Mode: ${invoice?.paymentMode}
+
+      🙏 Thank you for shopping with us.
+
+      📍 Bhatia Telecom Smartzone
+      Geeta Nagar Crossing, Kanpur
+      Infront of Metro Pillar No. 187
+
+      📞 8726773631
+      `;
+
+    const phone = invoice?.cr_phone_number?.replace(/\D/g, "");
+
+    window.open(
+      `https://api.whatsapp.com/send?phone=91${phone}&text=${encodeURIComponent(
+        whatsappMessage,
+      )}`,
+      "_blank",
+    );
+  };
+
   function numberToWordsIndian(num) {
     if (num === 0) return "Zero";
 
@@ -53,10 +104,6 @@ export default function ViewInvoice() {
       "Eighty",
       "Ninety",
     ];
-
-    const hasWarranty = invoice?.items?.some(
-      (item) => item?.warranty && item?.warranty !== "",
-    );
 
     const getWords = (n) => {
       if (n < 20) return ones[n];
@@ -98,6 +145,10 @@ export default function ViewInvoice() {
 
       <button className="btn btn-success ms-2" onClick={() => window.print()}>
         Print Invoice
+      </button>
+
+      <button className="btn btn-success ms-2" onClick={() => whatsapp()}>
+        Whatsapp
       </button>
 
       <div className="invoice-wrapper print-area">

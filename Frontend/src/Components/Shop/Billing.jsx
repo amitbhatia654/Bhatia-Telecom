@@ -102,50 +102,48 @@ export default function Billing() {
       setAllMembers(updatedMember);
     }
 
-    const itemsText = data?.items
-      ?.map(
-        (item, index) =>
-          `${index + 1}. ${item.pd_name} (${item.pd_code}) - ₹${item.price} ${item?.warranty} Warranty`,
-      )
-      .join("\n");
+    //     const itemsText = data?.items
+    //       ?.map(
+    //         (item, index) =>
+    //           `${index + 1}. ${item.pd_name} (${item.pd_code}) - ₹${item.price} ${item?.warranty} Warranty`,
+    //       )
+    //       .join("\n");
 
-    const whatsappMessage = `
-🧾 *Bhatia Telecom Smartzone*
+    //     const whatsappMessage = `
+    // 🧾 *Bhatia Telecom Smartzone*
 
-Hello *${data?.cr_name} Ji* 👋
+    // Hello *${data?.cr_name} Ji* 👋
 
-✅ Your Invoice Generated Successfully
+    // ✅ Your Invoice Generated Successfully
 
-📄 Invoice No: ${res.data.invoiceDetails?.invoiceNumber}
+    // 📄 Invoice No: ${res.data.invoiceDetails?.invoiceNumber}
 
-📅 Date: ${new Date(data?.bill_date).toLocaleDateString("en-IN")}
+    // 📅 Date: ${new Date(data?.bill_date).toLocaleDateString("en-IN")}
 
-📱 Products:
-${itemsText}
+    // 📱 Products:
+    // ${itemsText}
 
-💰 Total Amount: ₹${res.data.invoiceDetails?.totalAmount}
+    // 💰 Total Amount: ₹${res.data.invoiceDetails?.totalAmount}
 
+    // 💳 Payment Mode: ${data?.paymentMode}
 
+    // 🙏 Thank you for shopping with us.
 
-💳 Payment Mode: ${data?.paymentMode}
+    // 📍 Bhatia Telecom Smartzone
+    // Geeta Nagar Crossing, Kanpur
+    // Infront of Metro Pillar No. 187
 
-🙏 Thank you for shopping with us.
+    // 📞 8726773631
+    // `;
 
-📍 Bhatia Telecom Smartzone
-Geeta Nagar Crossing, Kanpur
-Infront of Metro Pillar No. 187
+    //     const phone = data?.cr_phone_number?.replace(/\D/g, "");
 
-📞 8726773631
-`;
-
-    const phone = data?.cr_phone_number?.replace(/\D/g, "");
-
-    window.open(
-      `https://api.whatsapp.com/send?phone=91${phone}&text=${encodeURIComponent(
-        whatsappMessage,
-      )}`,
-      "_blank",
-    );
+    //     window.open(
+    //       `https://api.whatsapp.com/send?phone=91${phone}&text=${encodeURIComponent(
+    //         whatsappMessage,
+    //       )}`,
+    //       "_blank",
+    //     );
 
     setShowModal(false);
     if (res.status == 201) {
